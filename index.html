@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b09">
   <meta name="description" content="撕开旅行卡包，抽取下一站的风景卡片。">
   <meta property="og:title" content="下一站是哪 · 旅行抽卡">
-  <meta property="og:description" content="撕开旅行卡包，抽取 12 个目的地的风景卡片，集齐旅行图鉴。">
+  <meta property="og:description" content="撕开旅行卡包，抽取 18 个目的地的风景卡片，集齐旅行图鉴。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1511'/><path d='M16 4 19.2 12.8 28 16 19.2 19.2 16 28 12.8 19.2 4 16 12.8 12.8Z' fill='%2332ad62'/></svg>">
   <title>下一站是哪 · 旅行抽卡</title>
   <link rel="stylesheet" href="src/styles.css">
@@ -53,7 +54,7 @@
 
   <!-- 高罕出货横幅 -->
   <div class="pull-banner" id="pullBanner" aria-live="polite" hidden>
-    <span class="banner-kicker" id="bannerKicker">PRISM ARCHIVE</span>
+    <span class="banner-kicker" id="bannerKicker">NEXT STOP</span>
     <strong class="banner-title" id="bannerTitle">欧皇全闪包降临</strong>
   </div>
 
@@ -109,10 +110,10 @@
 
           <div class="pouch-footer">
             <div class="pouch-foot-row">
-              <span class="pack-foot left" id="footLeft">SERIES 01 // ARCHIVE</span>
+              <span class="pack-foot left" id="footLeft">TRAVEL SERIES 01</span>
               <span class="pack-foot right" id="footRight">5 FOIL CARDS</span>
             </div>
-            <span class="pack-micro-spec" id="microSpec">METALLIZED EDITION · HOLO GUARANTEED</span>
+            <span class="pack-micro-spec" id="microSpec">ONE PACK · FIVE DESTINATIONS</span>
           </div>
         </div>
 
@@ -120,8 +121,8 @@
           <i class="back-fin"></i>
           <div class="back-print-box">
             <b class="brand-mark back-mark" id="backLogo">下一站</b>
-            <p class="back-blurb" id="backBlurb">12 Archival Sprites<br>Holo Foil or Higher Guaranteed</p>
-            <span class="back-spec" id="backSpec">AUTHENTIC MYLAR FOIL PACK · LOT 2026-S01</span>
+            <p class="back-blurb" id="backBlurb">18 Destinations to Discover<br>Holo Foil or Higher Guaranteed</p>
+            <span class="back-spec" id="backSpec">TRAVEL FOIL PACK · LOT 2026-S01</span>
           </div>
           <i class="back-barcode"></i>
         </div>
@@ -145,7 +146,7 @@
 
   <!-- 底部手势轻提示与一体化精密控制台 -->
   <div class="bottom-chrome">
-    <p class="gesture-hint" id="gestureHint">按住封口横向拖动撕开 · 可先摇包透视稀有度</p>
+    <p class="gesture-hint" id="gestureHint">按住封口横向拖动撕开，或直接点击拆包 · 摇一摇可先验包</p>
 
     <footer class="console-dock" id="controlConsole" aria-label="抽卡与图鉴控制台">
       <button class="console-item binder-trigger" id="binderBtn" type="button" aria-haspopup="dialog" aria-controls="binderModal">
@@ -155,7 +156,7 @@
         </svg>
         <span class="console-meta">
           <span class="console-kicker">典藏册</span>
-          <strong class="console-val" id="binderCount">0 / 12</strong>
+          <strong class="console-val" id="binderCount">0 / 18</strong>
         </span>
         <i class="binder-bar" aria-hidden="true"><i id="binderFill"></i></i>
       </button>
@@ -187,14 +188,14 @@
       <button class="console-item luck-switch" id="luckBtn" type="button" aria-pressed="false" title="切换下一包必出全闪欧皇包">
         <i class="luck-led" aria-hidden="true"></i>
         <span class="console-meta">
-          <span class="console-kicker">全闪测试</span>
+          <span class="console-kicker">欧皇模式</span>
           <strong class="console-val" id="luckLabel">欧皇待命</strong>
         </span>
       </button>
     </footer>
   </div>
 
-  <!-- 12 卡黑金丝绒典藏册弹窗 -->
+  <!-- 18 个目的地的旅行图鉴弹窗 -->
   <div class="binder-modal" id="binderModal" role="dialog" aria-modal="true" aria-labelledby="binderTitle" hidden>
     <div class="binder-backdrop" id="binderBackdrop"></div>
     <section class="binder-sheet">

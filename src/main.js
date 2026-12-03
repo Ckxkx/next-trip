@@ -1514,7 +1514,7 @@ function renderBinderGrid() {
         ${unlocked ? `<img class="binder-photo" src="${def.photo}" alt="${def.name}">` : '<span class="binder-lock">?</span>'}
       </div>
       <div class="binder-plaque">
-        <span class="binder-meta-name">${unlocked ? def.name : 'UNREVEALED'}</span>
+        <span class="binder-meta-name">${unlocked ? def.name : '未解锁'}</span>
         <div class="binder-meta-sub">
           <span>NO. ${def.serial}</span>
           <span>${def.rarityMark}</span>
@@ -1549,6 +1549,7 @@ closeBinderBtn.addEventListener('click', () => {
 binderBackdrop.addEventListener('click', closeBinder);
 
 resetBinderBtn.addEventListener('click', () => {
+  if (!window.confirm('确定清空旅行图鉴和保底进度吗？此操作无法撤销。')) return;
   sound.call('click');
   binderState = { packsOpened: 0, pitySinceUltra: 0, owned: {} };
   saveBinderState();
@@ -1638,7 +1639,7 @@ function enterFreshPack() {
   syncPackGodVisual();
   updateHud();
 
-  gestureHint.textContent = '按住封口横向拖动撕开 · 可先摇包透视稀有度';
+  gestureHint.textContent = '按住封口横向拖动撕开，或直接点击拆包 · 摇一摇可先验包';
   gestureHint.classList.remove('hidden');
   shakeBtn.hidden = false;
   flipAllBtn.hidden = true;

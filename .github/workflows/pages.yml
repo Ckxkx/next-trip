@@ -29,6 +29,9 @@ jobs:
         with:
           enablement: true
 
+      - name: Remove git metadata from the site
+        run: rm -rf .git
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
