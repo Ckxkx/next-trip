@@ -3,42 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Zero-dependency native Web tactile booster-pack tearing, procedural 3D SDF character cards, holographic shaders, and real-time Web Audio SFX.">
-  <meta property="og:title" content="SimpleMkt · 典藏全息拆包互动台">
-  <meta property="og:description" content="纯原生网页全息拆包交互实验：镀铝封口物理撕裂、实时合成声效、3D 角色渲染与 12 卡典藏图鉴。">
+  <meta name="description" content="撕开旅行卡包，抽取下一站的风景卡片。">
+  <meta property="og:title" content="下一站是哪 · 旅行抽卡">
+  <meta property="og:description" content="撕开旅行卡包，抽取 12 个目的地的风景卡片，集齐旅行图鉴。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1511'/><path d='M16 4 19.2 12.8 28 16 19.2 19.2 16 28 12.8 19.2 4 16 12.8 12.8Z' fill='%2332ad62'/></svg>">
-  <title>SimpleMkt · 典藏全息拆包互动台</title>
+  <title>下一站是哪 · 旅行抽卡</title>
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <h1 class="sr-only">SimpleMkt 典藏全息拆包互动体验台</h1>
+  <h1 class="sr-only">下一站是哪 · 旅行抽卡</h1>
 
   <!-- 顶部居中品牌获批字标 + 右上角灯光/音效工具簇 -->
   <header class="top-bar">
-    <a
-      class="brand-stage-crest"
-      href="https://simplemkt.cn/zh/lab/prism-holo-pack/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="SimpleMkt Lab · 在线体验"
-    >
-      <img
-        class="brand-wordmark brand-wordmark-dark"
-        src="assets/brand/simplemkt-wordmark-reverse.png"
-        width="2048"
-        height="567"
-        alt="SimpleMkt"
-        decoding="async"
-      >
-      <img
-        class="brand-wordmark brand-wordmark-light"
-        src="assets/brand/simplemkt-wordmark.png"
-        width="2048"
-        height="567"
-        alt="SimpleMkt"
-        decoding="async"
-      >
-    </a>
+    <div class="brand-stage-crest">
+      <span class="brand-text">下一站是哪</span>
+    </div>
 
     <div class="utility-cluster">
       <button class="util-btn mode-btn" id="themeModeBtn" type="button" aria-label="切换舞台灯光模式">
@@ -120,7 +99,7 @@
 
           <div class="pouch-foil-frame">
             <div class="pouch-header">
-              <b class="brand-mark" id="brandLogo">PRISM</b>
+              <b class="brand-mark" id="brandLogo">下一站</b>
               <span class="edition-tag" id="editionTag">COBALT · CBL-01</span>
             </div>
             <i class="pouch-halo-ring"></i>
@@ -140,7 +119,7 @@
         <div class="pouch-face back" aria-hidden="true">
           <i class="back-fin"></i>
           <div class="back-print-box">
-            <b class="brand-mark back-mark" id="backLogo">PRISM</b>
+            <b class="brand-mark back-mark" id="backLogo">下一站</b>
             <p class="back-blurb" id="backBlurb">12 Archival Sprites<br>Holo Foil or Higher Guaranteed</p>
             <span class="back-spec" id="backSpec">AUTHENTIC MYLAR FOIL PACK · LOT 2026-S01</span>
           </div>
@@ -222,7 +201,7 @@
       <header class="binder-head">
         <div>
           <p class="binder-sub" id="binderStatsText">已拆 0 包 · 累计收录 0 张</p>
-          <h2 class="binder-title" id="binderTitle">PRISM · Series 01 典藏卡册</h2>
+          <h2 class="binder-title" id="binderTitle">下一站 · 旅行图鉴</h2>
         </div>
         <div class="binder-actions">
           <button class="binder-reset" id="resetBinderBtn" type="button">重置存档</button>

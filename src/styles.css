@@ -208,6 +208,19 @@ html[data-studio-light="day"] .brand-wordmark-dark {
   display: none;
 }
 
+.brand-text {
+  font: 800 clamp(18px, 2.6vh, 24px) / 1 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #f4f7f5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
+}
+
+html[data-studio-light="day"] .brand-text {
+  color: #141414;
+  text-shadow: none;
+}
+
 .utility-cluster {
   pointer-events: auto;
   display: inline-flex;
@@ -1223,6 +1236,15 @@ html[data-studio-light="day"] .stage-backdrop-light {
   object-fit: cover;
 }
 
+/* 风景照铺满画窗 */
+.art-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* 金属外框内侧的精细高光压线 */
 .card-inner-bevel {
   position: absolute;
@@ -2014,6 +2036,18 @@ html[data-studio-light="day"] .pity-meter.pity-ready .console-val {
 
 .binder-slot.locked .binder-art img {
   filter: brightness(0) invert(1) opacity(0.11);
+}
+
+.binder-art img.binder-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+
+.binder-lock {
+  font: 800 34px / 1 system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.14);
 }
 
 .binder-count-pill {

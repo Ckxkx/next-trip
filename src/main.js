@@ -338,12 +338,10 @@ const packEyes = [...mascotSlot.querySelectorAll('.rig-eye')];
 const packPupils = [...mascotSlot.querySelectorAll('.rig-pupil')];
 
 const preloadedImages = [
-  'assets/brand/simplemkt-wordmark-reverse.png',
-  'assets/brand/simplemkt-wordmark.png',
   'assets/brand/stage-optical-dark.webp',
   'assets/brand/stage-optical-light.webp',
   MASCOT_CONFIG.image,
-  ...CARD_POOL.flatMap((c) => [c.fullArtImage, c.character?.image].filter(Boolean)),
+  ...CARD_POOL.flatMap((c) => [c.photo, c.fullArtImage, c.character?.image].filter(Boolean)),
 ].map((src) => {
   const img = new Image();
   img.src = src;
@@ -1087,8 +1085,8 @@ function buildCardBackMarkup() {
     `<path d="M100 84 L106 126 L148 132 L106 138 L100 180 L94 138 L52 132 L94 126 Z" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="0.7"/>` +
     `</svg>` +
     `<div class="card-back-crest"><span class="card-back-gem">◆</span></div>` +
-    `<span class="card-back-top">ARCHIVE · S01</span>` +
-    `<span class="card-back-sub">PRISM COLLECTIBLE</span>` +
+    `<span class="card-back-top">NEXT STOP · S01</span>` +
+    `<span class="card-back-sub">TRAVEL COLLECTIBLE</span>` +
     `</div>`
   );
 }
@@ -1113,7 +1111,7 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `<div class="card-face">` +
     `${newHtml}${stampHtml}` +
     `<i class="card-inner-bevel"></i>` +
-    `<div class="art-window"><i class="art-vignette"></i><i class="art-floor-shadow"></i></div>` +
+    `<div class="art-window">${cardDef.photo ? `<img class="art-photo" src="${cardDef.photo}" alt="${cardDef.name}">` : ''}<i class="art-vignette"></i><i class="art-floor-shadow"></i></div>` +
     `<i class="foil-holo"></i>` +
     `<i class="foil-glare"></i>` +
     `<div class="card-plaque">` +
@@ -1129,7 +1127,7 @@ function buildCardMarkup(cardDef, { foilVariant = null, showNew = false } = {}) 
     `</div>` +
     `<i class="foil-clearcoat"></i>` +
     `</div>` +
-    `<div class="char-pop">${buildRigMarkup(cardDef.character, { withJoy: true })}</div>`
+    (cardDef.character ? `<div class="char-pop">${buildRigMarkup(cardDef.character, { withJoy: true })}</div>` : '')
   );
 }
 
@@ -1513,7 +1511,7 @@ function renderBinderGrid() {
       <div class="binder-art">
         ${foilTag}
         ${countTag}
-        <img src="${def.character.image}" alt="${unlocked ? def.name : '未解锁角色'}">
+        ${unlocked ? `<img class="binder-photo" src="${def.photo}" alt="${def.name}">` : '<span class="binder-lock">?</span>'}
       </div>
       <div class="binder-plaque">
         <span class="binder-meta-name">${unlocked ? def.name : 'UNREVEALED'}</span>
